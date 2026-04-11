@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
-function Header() {
+function Header({openSearch}) {
   return (
     <header className="header">
       {/* Thay thẻ <a> bằng NavLink và href bằng to */}
@@ -31,6 +31,22 @@ function Header() {
               className={({ isActive }) => isActive ? "active" : ""}
             >
               Contact
+            </NavLink>
+          </li>
+          <li>
+            <NavLink 
+              to="/login" 
+              className={({ isActive }) => isActive ? "active" : ""}
+            >
+              Login
+            </NavLink>
+          </li>
+          <li>
+            <NavLink 
+              to="/register" 
+              className={({ isActive }) => isActive ? "active" : ""}
+            >
+              Sign Up
             </NavLink>
           </li>
         </ul>

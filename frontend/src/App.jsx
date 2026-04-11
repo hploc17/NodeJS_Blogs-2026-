@@ -7,7 +7,8 @@ import Search from './components/Search';
 import Home from './pages/Home';
 import PostDetail from './pages/PostDetails';
 import SearchResults from './pages/SearchResults';
-
+import Login from './pages/Login';
+import Register from './pages/Register';
 function App() {
   // Tạo 1 state để biết thanh search đang mở hay đóng
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -23,6 +24,8 @@ function App() {
             <Route path="/posts/search" element={<SearchResults />} />
             <Route path="/" element={<Home />} />
             <Route path="/post/:id" element={<PostDetail />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
           </Routes>
         </main>
         <Footer />

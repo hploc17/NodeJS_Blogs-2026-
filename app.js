@@ -12,7 +12,8 @@ const app = express();
 //middleware
 app.use(cors());
 app.use(express.json());
-app.use('/',postRouter)
+app.use('/', postRouter);
+app.use('/api/admin', require('./route/admin'));
 
 
 app.get("/", (req, res) => {

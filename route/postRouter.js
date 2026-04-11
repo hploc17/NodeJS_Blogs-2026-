@@ -56,8 +56,8 @@ router.post('/posts/search', async (req, res) => {
     // Tìm kiếm trong cả tiêu đề (title) VÀ nội dung (body)
     const data = await Post.find({
       $or: [
-        { title: { $regex: new RegExp(searchNoSpecialChar, 'i') }},
-        { body: { $regex: new RegExp(searchNoSpecialChar, 'i') }}
+        { title: { $regex: new RegExp(searchNoSpecialChar, 'i') }}
+        // { body: { $regex: new RegExp(searchNoSpecialChar, 'i') }}
       ]
     });
 
