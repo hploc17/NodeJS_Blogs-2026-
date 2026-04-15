@@ -3,7 +3,7 @@ import React from 'react';
 function Footer() {
   return (
     <footer className="footer">
-      &copy; {new Date().getFullYear()} Raddy • Built with NodeJs & MongoDB
+      &copy; {new Date().getFullYear()} Built with NodeJs & MongoDB
     </footer>
   );
 }

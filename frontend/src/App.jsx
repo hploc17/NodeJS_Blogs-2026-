@@ -9,23 +9,31 @@ import PostDetail from './pages/PostDetails';
 import SearchResults from './pages/SearchResults';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Admin from './pages/admin'
+
 function App() {
-  // Tạo 1 state để biết thanh search đang mở hay đóng
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
   return (
     <>
-      {/* Truyền trạng thái và hàm đóng cho component Search */}
-      <Search isSearchOpen={isSearchOpen} closeSearch={() => setIsSearchOpen(false)} />
+      {/* 1. Header nằm trong container riêng trên cùng */}
       <div className="container">
-        {/* Truyền hàm mở cho component Header */}
-        <Header openSearch={() => setIsSearchOpen(true)} />
+        <Header openSearch={() => setIsSearchOpen(!isSearchOpen)} />
+      </div>
+
+      {/* 2. Thanh Search nằm ở giữa, tràn viền màn hình */}
+      <Search isSearchOpen={isSearchOpen} closeSearch={() => setIsSearchOpen(false)} />
+      
+      {/* 3. Phần thân (Main) và Footer bị đẩy xuống dưới */}
+      <div className="container">
         <main className="main">
           <Routes>
-            <Route path="/posts/search" element={<SearchResults />} />
             <Route path="/" element={<Home />} />
             <Route path="/post/:id" element={<PostDetail />} />
+            <Route path="/search" element={<SearchResults />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/admin" element={<Admin />} />
           </Routes>
         </main>
         <Footer />
@@ -35,3 +43,4 @@ function App() {
 }
 
 export default App;
+
