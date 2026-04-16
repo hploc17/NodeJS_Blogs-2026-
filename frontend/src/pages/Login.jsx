@@ -1,97 +1,82 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import './Auth.css';
+import { useNavigate } from 'react-router-dom';
 
-const Login = () => {
-  const [formData, setFormData] = useState({ username: '', password: '' });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+function Login() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
+  const handleLogin = async (e) => {
+    e.preventDefault(); 
+    setError(''); // Xóa lỗi cũ đi trước khi thử lại
 
     try {
-      const response = await fetch('http://localhost:5000/api/admin/login', {
+      const response = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Error occurred during login');
+      if (response.ok) {
+        // Cất thẻ Token vào két sắt của trình duyệt
+        localStorage.setItem('token', data.token);
+        alert('Đăng nhập thành công!');
+        navigate('/'); // Đá về trang chủ
+      } else {
+        // Nếu sai thì hiện câu chửi của Backend lên
+        setError(data.message); 
       }
-
-      // Save token to localStorage
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
-
-      // Redirect to home
-      navigate('/');
     } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+      setError('Lỗi kết nối đến máy chủ. Kiểm tra lại Backend.');
     }
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Welcome Back</h2>
-        {error && <div className="auth-error">{error}</div>}
-        
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              type="text"
-              id="username"
-              name="username"
-              className="form-input"
-              placeholder="Enter your username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-            />
-          </div>
+    <div style={{ maxWidth: '350px', margin: '80px auto', fontFamily: 'sans-serif' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Admin Login</h2>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              className="form-input"
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <button type="submit" className="auth-button" disabled={loading}>
-            {loading ? 'Logging in...' : 'Log In'}
-          </button>
-        </form>
-
-        <div className="auth-link">
-          Don't have an account? 
-          <Link to="/register">Sign up</Link>
+      {/* Vùng hiển thị lỗi */}
+      {error && (
+        <div style={{ padding: '10px', backgroundColor: '#ffeaea', color: 'red', marginBottom: '15px', borderRadius: '5px' }}>
+          {error}
         </div>
-      </div>
+      )}
+
+      <form onSubmit={handleLogin}>
+        <div style={{ marginBottom: '15px' }}>
+          <label style={{ display: 'block', marginBottom: '5px' }}>Tài khoản</label>
+          <input 
+            type="text" 
+            value={username} 
+            onChange={(e) => setUsername(e.target.value)} 
+            style={{ width: '100%', padding: '10px', boxSizing: 'border-box' }}
+            required
+          />
+        </div>
+
+        <div style={{ marginBottom: '20px' }}>
+          <label style={{ display: 'block', marginBottom: '5px' }}>Mật khẩu</label>
+          <input 
+            type="password" 
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+            style={{ width: '100%', padding: '10px', boxSizing: 'border-box' }}
+            required
+          />
+        </div>
+
+        <button 
+          type="submit" 
+          style={{ width: '100%', padding: '10px', backgroundColor: '#333', color: 'white', border: 'none', cursor: 'pointer' }}
+        >
+          Đăng Nhập
+        </button>
+      </form>
     </div>
   );
-};
+}
 
 export default Login;

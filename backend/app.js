@@ -13,7 +13,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/', postRouter);
-app.use('/api/admin', require('./route/admin'));
+// Cấu hình các Routes
+app.use('/', require('./route/auth'));      // API Đăng nhập / Đăng ký
+app.use('/', require('./route/postAdmin')); // DÒNG MỚI THÊM VÀO: API Thêm/Sửa/Xóa của Admin
+app.use('/', require('./route/comment'));
 
 
 app.get("/", (req, res) => {

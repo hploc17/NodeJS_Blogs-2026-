@@ -1,0 +1,172 @@
+/* src/pages/PostDetail.css (hoặc đường dẫn tương ứng của bạn) */
+
+/* Nút quay lại */
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-decoration: none; /* Bí quyết xóa gạch chân nằm ở đây! */
+  color: #333; /* Đổi màu chữ tối lại cho đẹp, thay vì màu xanh mặc định */
+  transition: color 0.2s;
+}
+
+/* Thêm chút hiệu ứng khi rê chuột vào */
+.back-link:hover {
+  color: #007bff; 
+}
+
+/* Thông tin ngày tháng, tác giả */
+.post-meta {
+  color: var(--gray, #666);
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+}
+
+/* Thông báo lỗi và loading */
+.post-error {
+  color: red;
+  margin-top: 20px;
+}
+
+.post-loading {
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+
+/* ===== THÊM VÀO FILE PostDetail.css ===== */
+
+/* Khu vực bình luận */
+.comments-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 2px solid #e5e7eb;
+}
+
+.comments-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #1f2937;
+}
+
+/* Form nhập bình luận */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.comment-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  resize: vertical;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.comment-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.comment-submit-btn {
+  align-self: flex-end;
+  padding: 10px 28px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.comment-submit-btn:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+.comment-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.comment-error {
+  color: #ef4444;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Thông báo yêu cầu đăng nhập */
+.comment-login-prompt {
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 36px;
+  font-size: 1rem;
+  color: #374151;
+}
+
+.comment-login-prompt a {
+  color: #3b82f6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.comment-login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* Danh sách bình luận */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.no-comments {
+  color: #9ca3af;
+  font-style: italic;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.comment-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.comment-author {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+.comment-date {
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.comment-content {
+  margin: 0;
+  font-size: 0.97rem;
+  color: #374151;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

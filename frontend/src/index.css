@@ -297,20 +297,19 @@ img {
 }
 
 /* SeachBar */
+/* GHI ĐÈ LẠI THANH SEARCH: HIỆU ỨNG ĐẨY NỘI DUNG XUỐNG */
 .searchBar {
-  visibility: hidden;
-  transform: translateY(-100px);
-  background-color: var(--black);
-  padding: 4px 0;
-  position: absolute;
-  left: 0;
-  right: 0;
+  position: relative !important; /* Hủy bỏ chế độ bay lơ lửng đè lên Header */
+  max-height: 0; /* Ép chiều cao về 0 khi đóng */
+  overflow: hidden; /* Giấu sạch chữ bên trong khi đóng */
+  padding: 0 !important; /* Bỏ khoảng trống khi đóng */
+  transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out !important; /* Hiệu ứng kéo rèm mượt mà */
 }
 
-
 .searchBar.open {
-  transform: translateY(0);
-  transition: transform 0.1s;
+  max-height: 120px !important; /* Nở ra khi được kích hoạt */
+  padding: 20px 0 !important; /* Bơm khoảng trống cho đẹp */
+  visibility: visible !important;
 }
 
 .searchBar input {
